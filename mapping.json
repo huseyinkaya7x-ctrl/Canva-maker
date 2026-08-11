@@ -1,0 +1,20 @@
+{
+  "contract": {
+    "meal_plan_currency_source": "B9"
+  },
+  "canvas": {
+    "accommodation_name": "C2",
+    "city": "C5",
+    "country": "C7",
+    "address": "C8",
+    "latitude": "C10",
+    "longitude": "C11",
+    "hotel_website": "C19",
+    "babies_age": "C22",
+    "first_child_age": "C23",
+    "second_child_age": "C24",
+    "rooms": "A174:I178",
+    "currency": "A181",
+    "meal_plan": "A186"
+  }
+}
