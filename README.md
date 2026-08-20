@@ -1,62 +1,46 @@
-
 # WebBeds Canvas Automation
 
-Bu proje, otel kontratı ve WebBeds Hotel Canvas Excel şablonunu kullanarak Canvas dosyasını otomatik doldurmak için hazırlanmış bir Streamlit uygulamasıdır.
+GitHub + Streamlit Community Cloud için hazır WebBeds Canvas otomasyonu.
 
-## Şu an otomatik / yarı otomatik yaptığı işlemler
+## Ne yapar?
 
-- Kontrat `B9` hücresini okur.
-- `ALL INCLUSIVE / EUR` gibi bir değeri ayırır:
-  - Meal Plan → Canvas `A186`
-  - Currency → Canvas `A181`
-- Çocuk yaş aralıklarını kontrat içinde tarar ve öneri olarak getirir.
-- Çocuk yaşlarını `11,99` gibi tam haliyle metin olarak yazar.
-- Otel genel bilgilerini şu hücrelere yazar:
-  - Accommodation Name → `C2`
-  - City → `C5`
-  - Country → `C7`
-  - Address → `C8`
-  - Latitude → `C10`
-  - Longitude → `C11`
-  - Hotel Website → `C19`
-- CATEGORY seçimini ilgili satıra `X` koyarak yapar.
-- ACCOMMODATION TYPE seçimini ilgili satıra `X` koyarak yapar.
-- Oda occupancy tablosunu `A174:I178` aralığına yazar.
-- Eski yanlış Meal Plan değeri varsa `B185` hücresini temizler.
+- Kontrat Excel'ini okur.
+- `ALL INCLUSIVE / EUR`, `ULTRA ALL INCLUSIVE / EUR` gibi Meal Plan + Currency bilgisini otomatik arar.
+- Çocuk yaşlarını `11,99`, `12,99`, `14,99` gibi tam haliyle korur.
+- General Information bilgilerini Canvas'ta C sütununa yazar.
+- Standard oda tiplerinde 1 yetişkin kondisyonu varsa Single + Standard ayrımı önerir.
+- Connection / 2 Bedroom odalarda 1-6 yetişkin varsa 1-2 AD / 3 AD / 4-6 AD ayrımı önerir.
+- Oda tablosu ekranda düzenlenebilir.
+- Gerekirse oda tablosuna yeni satırlar ekler.
+- Currency ve Meal Plan alanlarını label'a göre bulup doğru satıra yazar.
+- Adults Only notu gibi İngilizce not eklenebilir.
 
-## GitHub + Streamlit Community Cloud ile yayınlama
+## GitHub'a yükle
 
-1. GitHub'da yeni bir repository oluştur.
-2. Bu klasördeki dosyaları repository'ye yükle:
-   - `app.py`
-   - `requirements.txt`
-   - `.gitignore`
-3. Streamlit Community Cloud'a gir.
-4. GitHub hesabını bağla.
-5. Repository'yi seç.
-6. Main file path olarak `app.py` seç.
-7. Deploy et.
+Bu dosyaları aynı repository'ye yükle:
 
-Uygulama açıldığında kullanıcı:
-1. Otel kontratını yükler.
-2. Boş WebBeds Canvas şablonunu yükler.
-3. Otel bilgilerini girer.
-4. Otomatik bulunan Meal Plan / Currency / çocuk yaşlarını kontrol eder.
-5. Oda occupancy tablosunu düzenler.
-6. `Canvas'ı Hazırla` butonuna basar.
-7. Doldurulmuş `.xlsx` dosyasını indirir.
+- `app.py`
+- `requirements.txt`
+- `.gitignore`
+- `README.md`
+- `rules.json`
 
-## Önemli
+## Streamlit'te yayınla
 
-Bu sürümde internetten otomatik otel bilgisi araştırması yapılmaz. Accommodation Name, City, Country, Address, Latitude, Longitude, Hotel Website, Category ve Accommodation Type kullanıcı tarafından girilir.
+1. https://share.streamlit.io adresine git.
+2. GitHub hesabını bağla.
+3. Repository'yi seç.
+4. Main file path: `app.py`
+5. Deploy.
 
-Bunun sebebi, güvenilir internet araması için ayrıca bir arama API'si veya backend entegrasyonu gerekmesidir. Daha sonra Google Places API / SerpAPI / başka bir sağlayıcı eklenerek otel adı yazıldığında bu alanlar otomatik getirilebilir.
+## Kullanım
 
-## Sonraki geliştirmeler
+1. Otel kontratını yükle.
+2. Boş WebBeds Canvas şablonunu yükle.
+3. Meal Plan / Currency / çocuk yaşlarını kontrol et.
+4. General Information alanlarını doldur.
+5. Oda önerilerini kontrol et ve gerektiğinde düzenle.
+6. `Canvas'ı Hazırla` butonuna bas.
+7. Excel dosyasını indir.
 
-- Otel adını yazınca internetten adres / koordinat / website / yıldız bulma
-- Kontrattan oda isimlerini otomatik tespit etme
-- Çocuk fiyat kondisyonlarını karşılaştırıp Single / Standard oda ayrımını otomatik yapma
-- Birden fazla oda tipini otomatik üretme
-- WebBeds şablon sürüm kontrolü
-- Hatalı / eksik alan uyarıları
+Not: Family Room gibi özel fiyat kondisyonları kontrattan kontrata değişebildiği için uygulama oda tablosunu kullanıcıya düzenletir. Böylece 4-5 AD gibi özel ayrımlar son kontrolden geçirilebilir.

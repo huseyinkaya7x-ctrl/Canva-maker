@@ -1,0 +1,23 @@
+{
+  "general_information_column": "C",
+  "general_information_cells": {
+    "Accommodation Name": "C2",
+    "City": "C5",
+    "Country": "C7",
+    "Address": "C8",
+    "Latitude": "C10",
+    "Longitude": "C11",
+    "Hotel Website": "C19"
+  },
+  "child_age_cells": {
+    "baby": "C22",
+    "first_child": "C23",
+    "second_child": "C24"
+  },
+  "room_rules": {
+    "standard": "split single adult condition from 2+ adult conditions",
+    "connection_2_bedroom": "suggest 1-2 AD / 3 AD / 4-6 AD",
+    "family": "review manually; split point depends on contract pricing condition"
+  },
+  "meal_plan_currency": "auto-detect early contract cells such as B4 or B9"
+}
